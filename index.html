@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Mahsulotlarni blockchain orqali kuzatish va ta'minot zanjirini audit qilish tizimi"
+    />
+    <title>LogiChain Trace</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#app" aria-label="LogiChain Trace">
+          <span class="brand-mark">LC</span>
+          <span>
+            <strong>LogiChain Trace</strong>
+            <small>Supply chain blockchain audit</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Bo'limlar">
+          <a href="#register">Kiritish</a>
+          <a href="#track">Kuzatish</a>
+          <a href="#owner">Egalik</a>
+          <a href="#audit">Audit</a>
+        </nav>
+      </header>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <img
+          class="hero-photo"
+          src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=80"
+          alt="Logistika ombori va yuk qutilari"
+        />
+        <div class="hero-overlay"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Web3.js + Solidity + Demo Ledger</p>
+          <h1 id="hero-title">Mahsulot yo'lini blockchain bilan ko'ring.</h1>
+          <p>
+            Ishlab chiqaruvchidan sotuvchigacha bo'lgan har bir lokatsiya,
+            status va egani almashtirish yozuvi o'zgarmas audit zanjirida saqlanadi.
+          </p>
+          <div class="hero-actions">
+            <button id="connect-wallet" class="button primary" type="button">Wallet ulash</button>
+            <button id="demo-reset" class="button light" type="button">Demo tozalash</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-bar" aria-label="Tizim holati">
+        <div>
+          <span>Rejim</span>
+          <strong id="mode-status">Demo Ledger</strong>
+        </div>
+        <div>
+          <span>Wallet</span>
+          <strong id="current-account">Demo account</strong>
+        </div>
+        <div>
+          <span>Tarmoq</span>
+          <strong id="network-status">Offline demo</strong>
+        </div>
+        <div>
+          <span>Kontrakt</span>
+          <strong id="contract-address">Sozlanmagan</strong>
+        </div>
+      </section>
+
+      <div id="app-alert" class="alert" hidden></div>
+
+      <section class="metrics" aria-label="Statistika">
+        <div class="metric">
+          <span>Mahsulotlar</span>
+          <strong id="product-count">0</strong>
+        </div>
+        <div class="metric">
+          <span>Audit yozuvlari</span>
+          <strong id="event-count">0</strong>
+        </div>
+        <div class="metric">
+          <span>Yetkazilgan</span>
+          <strong id="delivered-count">0</strong>
+        </div>
+        <div class="metric">
+          <span>Transitda</span>
+          <strong id="transit-count">0</strong>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <section id="register" class="panel" aria-labelledby="register-title">
+          <div class="panel-heading">
+            <p>Mahsulotni birinchi kiritish</p>
+            <h2 id="register-title">Yangi mahsulot</h2>
+          </div>
+          <div class="form-grid">
+            <label>
+              Seriya raqami
+              <input id="serial-number" type="text" value="SN-2026-0001" />
+            </label>
+            <label>
+              Mahsulot nomi
+              <input id="product-name" type="text" value="Smart sensor partiyasi" />
+            </label>
+            <label>
+              Kategoriya
+              <input id="product-category" type="text" value="IoT qurilma" />
+            </label>
+            <label>
+              Kelib chiqish
+              <input id="product-origin" type="text" value="Toshkent ishlab chiqarish zavodi" />
+            </label>
+            <label>
+              Boshlang'ich egasi
+              <input id="initial-owner" type="text" placeholder="0x..." />
+            </label>
+            <label>
+              Boshlang'ich joylashuv
+              <input id="initial-location" type="text" value="Toshkent ombori" />
+            </label>
+            <label class="wide">
+              Metadata CID yoki hujjat hash
+              <input id="metadata-cid" type="text" value="ipfs://bafy-logistics-product-0001" />
+            </label>
+          </div>
+          <button id="register-product" class="button primary" type="button">
+            Mahsulotni blockchain'ga kiritish
+          </button>
+          <div class="generated">
+            <span>Product ID</span>
+            <code id="generated-id">Yaratilganda chiqadi</code>
+            <button id="copy-generated" class="button secondary" type="button">ID nusxalash</button>
+          </div>
+        </section>
+
+        <section id="track" class="panel" aria-labelledby="track-title">
+          <div class="panel-heading">
+            <p>Real vaqt kuzatuv</p>
+            <h2 id="track-title">Status va lokatsiya</h2>
+          </div>
+          <label>
+            Product ID
+            <input id="track-product-id" type="text" placeholder="0x..." />
+          </label>
+          <div class="form-grid compact-grid">
+            <label>
+              Yetkazib berish holati
+              <select id="delivery-status">
+                <option value="0">Yaratildi</option>
+                <option value="1">Omborda</option>
+                <option value="2">Yo'lda</option>
+                <option value="3">Bojxonada</option>
+                <option value="4">Yetkazildi</option>
+                <option value="5">Bekor qilindi</option>
+              </select>
+            </label>
+            <label>
+              Joriy lokatsiya
+              <input id="current-location" type="text" value="Samarqand logistika markazi" />
+            </label>
+            <label class="wide">
+              Izoh
+              <input id="status-note" type="text" value="GPS skaneri orqali tasdiqlandi" />
+            </label>
+          </div>
+          <button id="update-status" class="button primary" type="button">Holatni yangilash</button>
+          <output id="track-result" class="output">Status hali yangilanmagan.</output>
+        </section>
+
+        <section id="owner" class="panel" aria-labelledby="owner-title">
+          <div class="panel-heading">
+            <p>Egalik yo'li</p>
+            <h2 id="owner-title">Egasini o'zgartirish</h2>
+          </div>
+          <div class="form-grid">
+            <label>
+              Product ID
+              <input id="owner-product-id" type="text" placeholder="0x..." />
+            </label>
+            <label>
+              Yangi egasi
+              <input id="new-owner" type="text" placeholder="0x..." />
+            </label>
+            <label>
+              Transfer joyi
+              <input id="owner-location" type="text" value="Distribyutor qabul punkti" />
+            </label>
+            <label>
+              Transfer izohi
+              <input id="owner-note" type="text" value="Ishlab chiqaruvchi -> distribyutor" />
+            </label>
+          </div>
+          <button id="transfer-owner" class="button primary" type="button">Egalikni o'tkazish</button>
+          <output id="owner-result" class="output">Egalik hali almashtirilmagan.</output>
+        </section>
+
+        <section class="panel accent" aria-labelledby="verify-title">
+          <div class="panel-heading">
+            <p>Haqiqiylik tekshiruvi</p>
+            <h2 id="verify-title">Mahsulotni tekshirish</h2>
+          </div>
+          <label>
+            Product ID
+            <input id="verify-product-id" type="text" placeholder="0x..." />
+          </label>
+          <button id="verify-product" class="button primary" type="button">Haqiqiyligini tekshirish</button>
+          <div class="form-grid compact-grid">
+            <label>
+              Haqiqiylik belgisi
+              <select id="authenticity-value">
+                <option value="true">Haqiqiy</option>
+                <option value="false">Shubhali yoki qalbaki</option>
+              </select>
+            </label>
+            <label>
+              Audit izohi
+              <input id="authenticity-note" type="text" value="QR va zavod hash mos keldi" />
+            </label>
+          </div>
+          <button id="set-authenticity" class="button secondary" type="button">Haqiqiylikni yozish</button>
+          <output id="verify-result" class="verify-result">Tekshiruv natijasi shu yerda chiqadi.</output>
+        </section>
+
+        <section class="panel registry-panel" aria-labelledby="registry-title">
+          <div class="panel-heading row-heading">
+            <div>
+              <p>Mahsulot reyestri</p>
+              <h2 id="registry-title">Joriy mahsulotlar</h2>
+            </div>
+            <button id="refresh-registry" class="button secondary" type="button">Yangilash</button>
+          </div>
+          <label>
+            Qidirish
+            <input id="registry-search" type="search" placeholder="ID, nom, joy, egasi yoki status" />
+          </label>
+          <div id="registry-list" class="registry-list" aria-live="polite"></div>
+        </section>
+
+        <section id="audit" class="panel audit-panel" aria-labelledby="audit-title">
+          <div class="panel-heading row-heading">
+            <div>
+              <p>Ta'minot zanjiri auditi</p>
+              <h2 id="audit-title">Mahsulot tarixi</h2>
+            </div>
+            <button id="export-demo" class="button secondary" type="button">JSON eksport</button>
+          </div>
+          <label>
+            Product ID
+            <input id="audit-product-id" type="text" placeholder="0x..." />
+          </label>
+          <button id="audit-product" class="button primary" type="button">Auditni ko'rish</button>
+          <div id="audit-list" class="audit-list" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
